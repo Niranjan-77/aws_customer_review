@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Review Form</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      color: #007c91;
+    }
+
+    #contact-form input,
+    #contact-form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    #contact-form input:focus,
+    #contact-form textarea:focus {
+      border-color: #00bcd4;
+      outline: none;
+    }
+
+    #contact-form textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* ✅ Animated Button */
+    #contact-form .btn {
+      position: relative;
+      display: inline-block;
+      padding: 12px 0;
+      width: 100%;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      overflow: hidden;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+
+    #contact-form .btn::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(135deg, #00e0ff, #00c6ff, #0072ff, #004e92);
+      animation: rotate 2s linear infinite;
+      z-index: 0;
+      filter: blur(20px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    #contact-form .btn:hover::before {
+      opacity: 1;
+    }
+
+    #contact-form .btn span {
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    #contact-form .btn:hover {
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 25px 20px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Customer Review</h2>
+
+    <form id="contact-form">
+      <input type="text" id="name" placeholder="Your Name" required /><br />
+      <input type="email" id="email" placeholder="Your Email" required /><br />
+      <textarea id="message" placeholder="Your Message" required></textarea><br />
+      <button class="btn" type="submit"><span>Submit</span></button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+
+      try {
+        const res = await fetch("https://f0o1ghfbib.execute-api.ap-south-1.amazonaws.com/prod/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ name, email, message })
+        });
+
+        const data = await res.json();
+        alert(data.message || "Message sent successfully!");
+        document.getElementById("contact-form").reset(); // reset form
+      } catch (err) {
+        alert("Something went wrong!");
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
